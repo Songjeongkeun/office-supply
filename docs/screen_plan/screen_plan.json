@@ -1,0 +1,254 @@
+{
+  "project_id": "P16",
+  "supported_platforms": [
+    "PC 웹"
+  ],
+  "screens": [
+    {
+      "screen_id": "SCR-001",
+      "name": "신청 목록 화면",
+      "related_features": [
+        "FEAT-007",
+        "FEAT-001"
+      ],
+      "elements": [
+        {
+          "type": "heading",
+          "label": "신청 목록",
+          "state": null,
+          "action": null,
+          "condition": null
+        },
+        {
+          "type": "button",
+          "label": "신규 신청",
+          "state": null,
+          "action": "신청 등록 화면(SCR-002)으로 이동한다.",
+          "condition": "직원 역할에게만 표시한다. 직원만 신청을 등록할 수 있다."
+        },
+        {
+          "type": "table",
+          "label": "신청 내역 목록 (열: 품목명, 수량, 신청 상태)",
+          "state": "default",
+          "action": "행을 선택하면 신청 상세 화면(SCR-003)으로 이동한다.",
+          "condition": "직원은 본인 신청만, 총무 관리자는 전체 신청을 표시한다."
+        },
+        {
+          "type": "message",
+          "label": "접근 권한을 확인해 주세요.",
+          "state": "접근 권한 없음",
+          "action": null,
+          "condition": "로그인하지 않았거나 조회 권한이 없을 때 표시하며 데이터는 표시하지 않는다."
+        }
+      ],
+      "states": [
+        "default",
+        "접근 권한 없음"
+      ],
+      "next_screens": [
+        "SCR-003",
+        "SCR-002"
+      ],
+      "design_ref": {
+        "figma_url": "https://www.figma.com/design/1M7FvxLd7uxWM2A0KAnyuQ?node-id=2-2",
+        "node_id": "2:2"
+      }
+    },
+    {
+      "screen_id": "SCR-002",
+      "name": "신청 등록 화면",
+      "related_features": [
+        "FEAT-001"
+      ],
+      "elements": [
+        {
+          "type": "heading",
+          "label": "신청 등록",
+          "state": null,
+          "action": null,
+          "condition": null
+        },
+        {
+          "type": "text_input",
+          "label": "품목명",
+          "state": null,
+          "action": "신청할 품목명을 입력한다.",
+          "condition": "필수 입력. 앞뒤 공백 제거 후 1~100자여야 한다."
+        },
+        {
+          "type": "number_input",
+          "label": "수량",
+          "state": null,
+          "action": "신청 수량을 입력한다.",
+          "condition": "필수 입력. 1~100 사이 정수여야 한다."
+        },
+        {
+          "type": "button",
+          "label": "등록",
+          "state": null,
+          "action": "입력값을 검증하고 유효하면 신청 대기 상태로 저장한 뒤 신청 상세 화면(SCR-003)으로 이동한다.",
+          "condition": "직원 역할에게만 표시한다."
+        },
+        {
+          "type": "message",
+          "label": "품목명과 수량을 확인해 주세요.",
+          "state": "입력 오류",
+          "action": null,
+          "condition": "필수 입력값이 누락되거나 유효하지 않으면 저장하지 않고 표시한다. 입력값을 수정하여 다시 제출할 수 있다."
+        },
+        {
+          "type": "message",
+          "label": "접근 권한을 확인해 주세요.",
+          "state": "접근 권한 없음",
+          "action": null,
+          "condition": "로그인하지 않았거나 등록 권한이 없을 때 표시하며 데이터를 변경하지 않는다."
+        }
+      ],
+      "states": [
+        "default",
+        "입력 오류",
+        "접근 권한 없음"
+      ],
+      "next_screens": [
+        "SCR-003"
+      ],
+      "design_ref": {
+        "figma_url": "https://www.figma.com/design/1M7FvxLd7uxWM2A0KAnyuQ?node-id=2-157",
+        "node_id": "2:157"
+      }
+    },
+    {
+      "screen_id": "SCR-003",
+      "name": "신청 상세 화면",
+      "related_features": [
+        "FEAT-007",
+        "FEAT-002",
+        "FEAT-003",
+        "FEAT-004",
+        "FEAT-005",
+        "FEAT-006"
+      ],
+      "elements": [
+        {
+          "type": "heading",
+          "label": "신청 상세",
+          "state": null,
+          "action": null,
+          "condition": null
+        },
+        {
+          "type": "badge",
+          "label": "신청 상태 (신청 대기, 승인 완료, 반려 완료, 취소 완료, 지급 완료 중 하나)",
+          "state": null,
+          "action": null,
+          "condition": null
+        },
+        {
+          "type": "text",
+          "label": "품목명",
+          "state": "default",
+          "action": null,
+          "condition": "수정 중이 아닐 때 읽기 전용으로 표시한다."
+        },
+        {
+          "type": "text",
+          "label": "수량",
+          "state": "default",
+          "action": null,
+          "condition": "수정 중이 아닐 때 읽기 전용으로 표시한다."
+        },
+        {
+          "type": "text_input",
+          "label": "품목명",
+          "state": "수정 중",
+          "action": "수정할 품목명을 입력한다.",
+          "condition": "직원 본인의 신청 대기 내역일 때만 입력 가능하다. 앞뒤 공백 제거 후 1~100자여야 한다."
+        },
+        {
+          "type": "number_input",
+          "label": "수량",
+          "state": "수정 중",
+          "action": "수정할 수량을 입력한다.",
+          "condition": "직원 본인의 신청 대기 내역일 때만 입력 가능하다. 1~100 사이 정수여야 한다."
+        },
+        {
+          "type": "button",
+          "label": "저장",
+          "state": "수정 중",
+          "action": "입력값을 검증하고 유효하면 품목명과 수량을 저장하며 신청 대기 상태를 유지한다.",
+          "condition": "직원 본인의 신청 대기 내역일 때만 활성화한다."
+        },
+        {
+          "type": "button",
+          "label": "수정",
+          "state": "default",
+          "action": "수정 중 상태로 전환하여 품목명과 수량을 입력 가능하게 한다.",
+          "condition": "직원 본인의 신청 대기 상태 내역일 때만 표시한다."
+        },
+        {
+          "type": "button",
+          "label": "취소",
+          "state": "default",
+          "action": "신청을 취소 완료 상태로 변경한다.",
+          "condition": "직원 본인의 신청 대기 상태 내역일 때만 표시한다."
+        },
+        {
+          "type": "button",
+          "label": "승인",
+          "state": "default",
+          "action": "신청을 승인 완료 상태로 변경한다.",
+          "condition": "총무 관리자이며 신청 대기 상태일 때만 표시한다."
+        },
+        {
+          "type": "button",
+          "label": "반려",
+          "state": "default",
+          "action": "신청을 반려 완료 상태로 변경한다.",
+          "condition": "총무 관리자이며 신청 대기 상태일 때만 표시한다."
+        },
+        {
+          "type": "button",
+          "label": "지급 확인",
+          "state": "default",
+          "action": "신청을 지급 완료 상태로 변경한다.",
+          "condition": "총무 관리자이며 승인 완료 상태일 때만 표시한다."
+        },
+        {
+          "type": "message",
+          "label": "품목명과 수량을 확인해 주세요.",
+          "state": "입력 오류",
+          "action": null,
+          "condition": "수정 값이 누락되거나 유효하지 않으면 저장하지 않고 표시한다. 입력값을 수정하여 다시 제출할 수 있다."
+        },
+        {
+          "type": "message",
+          "label": "현재 상태에서는 처리할 수 없습니다.",
+          "state": "상태 변경 불가",
+          "action": null,
+          "condition": "현재 상태에서 허용되지 않는 변경을 요청하면 기존 상태를 유지하고 표시한다. 상세 화면에서 현재 상태를 확인한다."
+        },
+        {
+          "type": "message",
+          "label": "접근 권한을 확인해 주세요.",
+          "state": "접근 권한 없음",
+          "action": null,
+          "condition": "로그인하지 않았거나 해당 요청에 권한이 없을 때 표시하며 데이터를 표시하거나 변경하지 않는다."
+        }
+      ],
+      "states": [
+        "default",
+        "수정 중",
+        "입력 오류",
+        "상태 변경 불가",
+        "접근 권한 없음"
+      ],
+      "next_screens": [
+        "SCR-003"
+      ],
+      "design_ref": {
+        "figma_url": "https://www.figma.com/design/1M7FvxLd7uxWM2A0KAnyuQ?node-id=2-244",
+        "node_id": "2:244"
+      }
+    }
+  ]
+}
