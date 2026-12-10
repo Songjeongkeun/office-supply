@@ -1,0 +1,23 @@
+{
+  "screens": [
+    {
+      "id": "SCR-001",
+      "name": "신청 목록 화면",
+      "figma_url": "https://www.figma.com/design/1M7FvxLd7uxWM2A0KAnyuQ?node-id=2-2"
+    },
+    {
+      "id": "SCR-002",
+      "name": "신청 등록 화면",
+      "figma_url": "https://www.figma.com/design/1M7FvxLd7uxWM2A0KAnyuQ?node-id=2-157"
+    },
+    {
+      "id": "SCR-003",
+      "name": "신청 상세 화면",
+      "figma_url": "https://www.figma.com/design/1M7FvxLd7uxWM2A0KAnyuQ?node-id=2-244"
+    }
+  ],
+  "check": {
+    "passed": true,
+    "missing": []
+  }
+}
